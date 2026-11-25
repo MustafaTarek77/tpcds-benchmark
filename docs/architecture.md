@@ -1,6 +1,9 @@
 # Architecture and execution flow
 
-Status: proposed design. Only the environment check is implemented so far.
+Status: execution design. The pinned baseline has generated/loaded SF1 and executed
+all 99 query IDs, expanding to 103 parts per pass. The recovery extension is
+implemented locally for review. Independent answer validation and multi-scale
+execution remain pending.
 
 ## Boundaries
 
@@ -82,5 +85,51 @@ results/raw/<run-id>/queries.csv
 results/summaries/<experiment-id>.csv
 ```
 
-The final four scale values, settings, configuration schema, scripts, and query
-coverage remain pending. Do not interpret this design as evidence of completed runs.
+The final four scale values, measurement settings, configuration schema, scripts,
+remain pending. Completed smoke and full-coverage runs use upstream's database
+placement under their run roots; see `baseline/README.md`.
+
+## Recoverable execution implementation
+
+This extension reuses BenchBox's SQL generation and an existing database. It owns
+execution control and recovery, not dataset generation or an alternative SQL engine.
+
+```mermaid
+flowchart LR
+    B[BenchBox SQL generation] --> M[Frozen SQL and manifest]
+    M --> C[Coordinator with writer lock]
+    C --> W[Isolated persistent worker]
+    W --> D[Read-only DuckDB database]
+    W --> C
+    C --> J[Append-only attempt journal]
+    J --> S[Derived state, CSV and report]
+    C --> T[Deadline: stop worker and start new segment]
+    T --> W
+```
+
+- `scripts/recoverable/storage.py`: atomic snapshots, fsync-backed journal,
+  sequence/checksum validation, partial-tail archiving, and a single-writer lock.
+- `scripts/recoverable/worker.py`: process isolation, execute/fetch timing,
+  coordinator deadlines, cleanup, and Linux parent-death handling.
+- `scripts/recoverable/runner.py`: immutable workload/database/runtime fingerprints,
+  warmup/trial scheduling, attempt replay, explicit retries, and eligibility rules.
+- `scripts/run_benchmark.py`: prepare, run, resume, retry and status commands.
+
+The coordinator records a start before dispatch and an outcome after completion.
+SIGINT/SIGTERM handlers request a stop; the coordinator acts only at safe checkpoints,
+so a Python signal cannot split a durable save and its in-memory bookkeeping.
+SIGKILL/power-loss recovery uses committed records and archives an incomplete final
+fragment. Unmatched starts become interrupted attempts. An uncertain query can run
+again; exactly-once execution is not claimed.
+
+Only failed task slots are eligible for explicit retry. Resume handles pending or
+interrupted slots without replacing earlier outcomes. Manifest/SQL/software/code
+or database mismatches prevent execution. Retries retain their own deadline and
+timestamps while the original manifest stays immutable.
+
+Connection restarts create new segment IDs. Coverage completion may span segments;
+an uninterrupted-performance comparison may not. The report distinguishes latest
+task completion from the complete attempt history. Structural eligibility is not
+proof of answer correctness or cache equivalence.
+
+See [runner commands and review artifacts](../scripts/README.md#recoverable-execution-layer).

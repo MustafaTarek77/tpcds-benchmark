@@ -1,0 +1,4 @@
+run_id,query_id,iteration,status,elapsed_ms,result_rows,source_sha256
+smoke-sf1-20261124T100001Z,1,1,SUCCESS,13.12003,100,6702ef15fef0758bf1125ebb22c1a9d1750b2a01ea0eab309effaee38ade7434
+smoke-sf1-20261124T100001Z,3,1,SUCCESS,7.07535,12,6702ef15fef0758bf1125ebb22c1a9d1750b2a01ea0eab309effaee38ade7434
+smoke-sf1-20261124T100001Z,8,1,SUCCESS,21.45239,5,6702ef15fef0758bf1125ebb22c1a9d1750b2a01ea0eab309effaee38ade7434

@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-11-24T14:21:30.186119+00:00",
+  "purpose": "Review evidence for the new execution/recovery extension; separate from native BenchBox benchmark results",
+  "runner_code_sha256": "97990d2b6d523f67df96e200a22c6af4f653a264c1af24de89787a0dfebb1bfa",
+  "database_sha256_unchanged": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc",
+  "tests": {
+    "count": 11,
+    "status": "passed",
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "log": "results/raw/runner-review-validation-20261124/tests.log"
+  },
+  "sf1_integration": {
+    "run_dir": "results/raw/runner-review-sf1-20261124",
+    "query_templates": 99,
+    "parts_per_pass": 103,
+    "warmup_executions": 103,
+    "measurement_executions": 103,
+    "attempt_status_counts": {
+      "SUCCESS": 206
+    },
+    "worker_segments": 1,
+    "mode": "coverage"
+  },
+  "controlled_timeout_fixture": {
+    "run_dir": "results/raw/runner-review-recovery-20261124",
+    "source": "provided_sql; not a TPC-DS benchmark workload",
+    "attempt_statuses": [
+      "SUCCESS",
+      "TIMEOUT",
+      "SUCCESS",
+      "SUCCESS"
+    ],
+    "slow_query_deadlines": [
+      0.02,
+      5.0
+    ],
+    "original_timeout_retained": true,
+    "uninterrupted": false,
+    "eligible_for_uninterrupted_performance_comparison": false
+  },
+  "limitations": [
+    "Linux initial implementation",
+    "No independent answer validation",
+    "Frozen SQL/fetch policy differs from native BenchBox stream timing",
+    "Final multi-scale experiment not yet performed"
+  ]
+}

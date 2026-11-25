@@ -2,7 +2,8 @@
 
 **Project:** INFO-H419 Data Warehouses — Part I (TPC-DS only)  
 **Author:** Mohamed Samir  
-**Status:** Planning / baseline selection  
+**Status:** All 99 query IDs executed at SF1; fault-tolerant runner implemented locally with recovery tests and SF1 integration evidence, ready for review; independent answer validation and multi-scale experiments pending
+
 **Preferred database:** DuckDB (selected for initial implementation; revisit only if the baseline audit exposes a blocker)
 
 ## 1. Objective and scope

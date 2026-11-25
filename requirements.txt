@@ -1,1 +1,4 @@
 duckdb==2.0.0
+benchbox[duckdb] @ git+https://github.com/BenchBox-dev/benchbox.git@91d357a1a2e4a6f327e7f14717c98470e3aa2f79
+# Work around BenchBox v0.5.1 dry-run importing TPCDI during TPC-DS previews.
+pandas==3.1.1

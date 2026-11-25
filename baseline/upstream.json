@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/BenchBox-dev/benchbox.git",
+  "release": "v0.5.1",
+  "commit": "91d357a1a2e4a6f327e7f14717c98470e3aa2f79",
+  "selected_on": "2026-11-24",
+  "scope": "TPC-DS on local DuckDB only",
+  "python_license": "MIT",
+  "tpc_tools_license": "TPC EULA v2.2; retain bundled notices",
+  "duckdb_version": "2.0.0",
+  "generator": "BenchBox-bundled dsdgen 4.0.0 with upstream patches",
+  "query_generator": "BenchBox-bundled dsqgen 4.0.0",
+  "setup_workaround": "pandas==3.1.1 for an unrelated TPCDI import in the dry-run path",
+  "reproduction_status": "All 99 query IDs passed at SF1, expanded to 103 parts in each of one warmup and one measured pass; independent answer validation pending",
+  "smoke_test_summary": "results/summaries/smoke-sf1-20261124.json",
+  "coverage_summary": "results/summaries/coverage-sf1-20261124.json"
+}

@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-11-24",
+  "upstream_commit": "91d357a1a2e4a6f327e7f14717c98470e3aa2f79",
+  "python_version": "3.12.3",
+  "benchbox_version": "0.5.1",
+  "duckdb_version": "2.0.0",
+  "pandas_workaround_version": "3.1.1",
+  "pip_check": "passed",
+  "initial_preview": {
+    "exit_code": 0,
+    "query_count": 0,
+    "issue": "TPCDI import required missing pandas despite selecting TPC-DS"
+  },
+  "preview_with_workaround": {
+    "exit_code": 0,
+    "query_ids": [
+      "1",
+      "3",
+      "8"
+    ],
+    "warnings": [],
+    "sql_files_including_schema": 4,
+    "requested_scale": 1,
+    "seed": 42,
+    "memory_limit": "4GB",
+    "threads": 4,
+    "raw_preview": "results/raw/baseline-selection-20261124/preview-with-pandas/tpcds_duckdb_20261124_112718.json"
+  },
+  "dataset_generated": false,
+  "benchmark_queries_executed": false,
+  "upstream_code_modified": false
+}
