@@ -1,2 +1,5 @@
 # Retain this upstream notice byte-for-byte, including its original CRLF endings.
 baseline/notices/TPC-tools-EULA.txt -text -whitespace
+# Generated deliverables: PDFs are binary; SVG path whitespace is renderer output.
+*.pdf binary
+report/figures/*.svg -whitespace
