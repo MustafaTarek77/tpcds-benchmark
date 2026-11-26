@@ -1,0 +1,16 @@
+{
+  "command": ".venv/bin/python -m unittest discover -s tests -v",
+  "tests_passed": 62,
+  "result": "OK",
+  "log_sha256": "ed173f027d7746dc8d8961957492ed6d5fbeae64930de3769a7a9faeb38a7e48",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "source_sha256": "96618aaf7b6844310bca180fe0c186182e8e9546fc2febba773941683650837a",
+  "additional_checks": [
+    "pip check: no broken requirements",
+    "All Python script syntax parses",
+    "Report local links resolve",
+    "finish_submission.sh shell syntax valid"
+  ],
+  "scope": "Experiment implementation test suite; final PDF rendering remains deferred and was not exercised"
+}

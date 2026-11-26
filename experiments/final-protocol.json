@@ -1,0 +1,48 @@
+{
+  "purpose": "Final four-scale educational TPC-DS experiment",
+  "reference_scale": 20,
+  "scale_factors": [2, 4, 10, 20],
+  "fractions_of_reference": [0.1, 0.2, 0.5, 1.0],
+  "capacity": {
+    "generation_plus_load_budget_seconds": 600,
+    "database_limit_gib": 25,
+    "minimum_free_disk_gib": 100,
+    "completed_feasible_probes": [10, 20],
+    "cancelled_probe": 40,
+    "stop_reason": "User requested bounded search to finish today; SF40 feasibility remains unknown",
+    "scope": "SF20 is the largest completed tested feasible reference, not an absolute machine maximum"
+  },
+  "fixed_layouts": {
+    "original": [],
+    "candidate": ["ss_sold_date_sk", "ss_item_sk"]
+  },
+  "target_table": "store_sales",
+  "direction": "ASC NULLS LAST",
+  "selection": "Candidate fixed from SF1/SF2 pilots before final evaluation; no new candidate search at larger scales",
+  "workload": {"templates": "all 99", "sql_parts": 103, "seed": 42, "query_weights": "all 1"},
+  "measurement": {
+    "paired_rounds": 4,
+    "warmup_passes_per_reader": 1,
+    "measurement_passes_per_reader": 1,
+    "threads": 4,
+    "duckdb_memory_limit": "4GB",
+    "timeout_seconds_per_query": 30,
+    "cache": "Full warmup per fresh reader; no OS cache flush",
+    "statistics": "ANALYZE all physical tables in both measurement copies",
+    "ordering": "Seeded alternating layout order; fixed query order"
+  },
+  "unchanged_recommendation_policy": {
+    "minimum_workload_gain": 0.05,
+    "per_query_slowdown_ratio": 0.25,
+    "per_query_absolute_floor_ms": 2,
+    "expected_workload_runs": 100
+  },
+  "correctness": [
+    "Exact target-table bag equality and preserved catalog/counts before benchmarking",
+    "Retrieved query-value bag comparison after benchmarking; exact non-floating values and rel=1e-6/abs=1e-8 floating tolerance",
+    "Separate deterministic ORDER BY/LIMIT validation variant only if raw comparison differs; never modify benchmark SQL",
+    "Independent Python scan of generated store_sales count, quantity sum and exact net-paid cents"
+  ],
+  "runtime": "Final experiments run on kernel 7.0.0-44; old-kernel pilot timings remain separate",
+  "not_claimed": ["Official TPC-DS qualification", "Absolute hardware maximum", "Global multi-table layout optimality", "Statistical significance"]
+}

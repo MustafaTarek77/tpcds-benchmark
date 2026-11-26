@@ -1,0 +1,584 @@
+{
+  "purpose": "Warm-workload layout-advisor pilot at SF1 and exploratory SF2; not final course scales",
+  "successful_query_executions": 14832,
+  "pilots": [
+    {
+      "scale": 1,
+      "raw_directory": "results/raw/advisor-compare-sf1-20261125",
+      "comparison_sha256": "bc206bfe438eb69221fde00594996194f1d83fc08ce5c2f6eecd314ec5a1f79c",
+      "source_manifest_sha256": "dacf633accc5e9a9fc81173970a3bde3700a6aaa43db6200c7b7c4268b3dc217",
+      "source_database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/smoke-sf1-20261124T100001Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb",
+        "bytes": 306720768,
+        "sha256": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc"
+      },
+      "comparison_code_sha256": "c08eba146e50619df7e08c0299ee700e8ecb28e8eb925973ca3e2633b59ff274",
+      "settings": {
+        "threads": 4,
+        "memory_limit": "4GB",
+        "timeout_seconds": 30.0,
+        "startup_timeout_seconds": 15,
+        "warmups": 1,
+        "trials": 1,
+        "mode": "performance"
+      },
+      "rounds": 6,
+      "successful_executions": 7416,
+      "identical_databases_and_sql_across_rounds_verified": true,
+      "recommended_layout": "original",
+      "fastest_measured_layout": "candidate-04",
+      "fastest_runtime_gain_percent": 19.855321542325044,
+      "fastest_regressions": [
+        {
+          "candidate": "candidate-04",
+          "query_id": "37",
+          "weight": 1.0,
+          "original_median_ms": 5.849894499988295,
+          "candidate_median_ms": 10.049198499473277,
+          "change_percent": 71.78426892131789,
+          "regression": true
+        }
+      ],
+      "policy": {
+        "expected_workload_runs": 100,
+        "minimum_runtime_gain": 0.05,
+        "max_query_regression_ratio": 0.25,
+        "query_regression_absolute_floor_ms": 2,
+        "selection": "Minimize median weighted round time plus incremental build cost / expected runs; retain original unless all guardrails pass"
+      },
+      "layouts": [
+        {
+          "id": "original",
+          "order_by": [],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            3204.032821009605,
+            3491.1521859867207,
+            3245.047187017917,
+            4650.043905006896,
+            4459.054272989306,
+            4310.392410985514
+          ],
+          "median_weighted_ms": 3900.7722984861175,
+          "min_weighted_ms": 3204.032821009605,
+          "max_weighted_ms": 4650.043905006896,
+          "runtime_improvement_percent": 0.0,
+          "incremental_build_seconds": 0,
+          "break_even_workload_runs": null,
+          "amortized_ms_per_workload": 3900.7722984861175,
+          "database_bytes": 306720768,
+          "regressed_query_ids": [],
+          "eligible": true,
+          "rejection_reasons": []
+        },
+        {
+          "id": "candidate-01",
+          "order_by": [
+            "ss_sold_date_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            2974.678832011705,
+            3083.2844879842014,
+            3255.223243017099,
+            4246.572029991512,
+            4290.617412003485,
+            4060.056092985178
+          ],
+          "median_weighted_ms": 3657.6396680011385,
+          "min_weighted_ms": 2974.678832011705,
+          "max_weighted_ms": 4290.617412003485,
+          "runtime_improvement_percent": 6.23293573376068,
+          "incremental_build_seconds": 3.890674301997933,
+          "break_even_workload_runs": 17,
+          "amortized_ms_per_workload": 3696.546411021118,
+          "database_bytes": 439365632,
+          "regressed_query_ids": [
+            "12",
+            "37",
+            "40",
+            "50",
+            "54",
+            "62"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-02",
+          "order_by": [
+            "ss_store_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            3521.4087680033117,
+            3068.4177770162933,
+            3315.5253879958764,
+            4287.680964003812,
+            4234.681383997668,
+            4063.0309999905876
+          ],
+          "median_weighted_ms": 3792.2198839969496,
+          "min_weighted_ms": 3068.4177770162933,
+          "max_weighted_ms": 4287.680964003812,
+          "runtime_improvement_percent": 2.7828441698916073,
+          "incremental_build_seconds": 3.949276026000007,
+          "break_even_workload_runs": 37,
+          "amortized_ms_per_workload": 3831.7126442569497,
+          "database_bytes": 435171328,
+          "regressed_query_ids": [
+            "60",
+            "62",
+            "69"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Workload improvement below minimum gain",
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-03",
+          "order_by": [
+            "ss_item_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            3108.486846998858,
+            3257.126820994017,
+            3400.139599980321,
+            4358.471086001373,
+            4183.645982007874,
+            4192.603826995764
+          ],
+          "median_weighted_ms": 3791.8927909940976,
+          "min_weighted_ms": 3108.486846998858,
+          "max_weighted_ms": 4358.471086001373,
+          "runtime_improvement_percent": 2.7912295094557504,
+          "incremental_build_seconds": 4.259230795003532,
+          "break_even_workload_runs": 40,
+          "amortized_ms_per_workload": 3834.485098944133,
+          "database_bytes": 449589248,
+          "regressed_query_ids": [
+            "12",
+            "37",
+            "40",
+            "41",
+            "54",
+            "62",
+            "69"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Workload improvement below minimum gain",
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-04",
+          "order_by": [
+            "ss_sold_date_sk",
+            "ss_item_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            3125.2076179844153,
+            3044.9015380072524,
+            3006.9021099989186,
+            3127.3152139910962,
+            3760.7048850040883,
+            3656.346645038866
+          ],
+          "median_weighted_ms": 3126.2614159877558,
+          "min_weighted_ms": 3006.9021099989186,
+          "max_weighted_ms": 3760.7048850040883,
+          "runtime_improvement_percent": 19.855321542325044,
+          "incremental_build_seconds": 4.157178383997234,
+          "break_even_workload_runs": 6,
+          "amortized_ms_per_workload": 3167.833199827728,
+          "database_bytes": 449064960,
+          "regressed_query_ids": [
+            "37"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-05",
+          "order_by": [
+            "ss_item_sk",
+            "ss_sold_date_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            3145.167426999251,
+            2925.9872020120383,
+            3298.8964630239934,
+            4354.495584026154,
+            4261.645110014797,
+            4207.683182994515
+          ],
+          "median_weighted_ms": 3753.289823009254,
+          "min_weighted_ms": 2925.9872020120383,
+          "max_weighted_ms": 4354.495584026154,
+          "runtime_improvement_percent": 3.780853230887149,
+          "incremental_build_seconds": 4.309522685998672,
+          "break_even_workload_runs": 30,
+          "amortized_ms_per_workload": 3796.385049869241,
+          "database_bytes": 449327104,
+          "regressed_query_ids": [
+            "40",
+            "54",
+            "62",
+            "69"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Workload improvement below minimum gain",
+            "Per-query regression guardrail exceeded"
+          ]
+        }
+      ],
+      "query_comparison_csv": "results/summaries/advisor-comparison-sf1-20261125-queries.csv",
+      "query_comparison_sha256": "c7a4731f80a078dd1ef9f69a1d6cf6a7be5d4d38d487fb3af60f0fb0879ba0bf",
+      "environment": {
+        "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+        "logical_cpus": 16,
+        "memory_total": "32065880 kB",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39"
+      },
+      "limitations": [
+        "Warm-cache pilot, not statistical proof or official TPC-DS results",
+        "No transfer claim to other scales or held-out parameters",
+        "Target bag equality checked during build; result values are not compared and official answers remain unvalidated",
+        "Copied/rebuilt file sizes retain allocator history",
+        "Per-query medians and 5% gain floor do not establish statistical significance",
+        "Observed round ranges show timing variability; do not interpret a threshold as statistical proof"
+      ]
+    },
+    {
+      "scale": 2,
+      "raw_directory": "results/raw/advisor-compare-sf2-20261125",
+      "comparison_sha256": "38840b30421916ff53c75e1c476de7e2bb17df0227e68f9c42ee725407a21ecc",
+      "source_manifest_sha256": "51868500657198608e6a5a19262eb49f83fed75b4bf9150f2bef01eceff730e2",
+      "source_database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/layout-pilot-sf2-20261125/databases/tpcds_sf2/tpcds_sf2_notuning_noconstraints.duckdb",
+        "bytes": 578564096,
+        "sha256": "2f290daf66105c4de459e3a84c8774b2230d234972fd137ac6b5b77e3e9207ce"
+      },
+      "comparison_code_sha256": "c08eba146e50619df7e08c0299ee700e8ecb28e8eb925973ca3e2633b59ff274",
+      "settings": {
+        "threads": 4,
+        "memory_limit": "4GB",
+        "timeout_seconds": 30.0,
+        "startup_timeout_seconds": 15,
+        "warmups": 1,
+        "trials": 1,
+        "mode": "performance"
+      },
+      "rounds": 6,
+      "successful_executions": 7416,
+      "identical_databases_and_sql_across_rounds_verified": true,
+      "recommended_layout": "original",
+      "fastest_measured_layout": "candidate-04",
+      "fastest_runtime_gain_percent": 14.032121004385868,
+      "fastest_regressions": [
+        {
+          "candidate": "candidate-04",
+          "query_id": "90",
+          "weight": 1.0,
+          "original_median_ms": 5.638444499709294,
+          "candidate_median_ms": 12.085749000107171,
+          "change_percent": 114.34544581808485,
+          "regression": true
+        },
+        {
+          "candidate": "candidate-04",
+          "query_id": "91",
+          "weight": 1.0,
+          "original_median_ms": 17.697809500532458,
+          "candidate_median_ms": 22.89065450167982,
+          "change_percent": 29.341738597599498,
+          "regression": true
+        }
+      ],
+      "policy": {
+        "expected_workload_runs": 100,
+        "minimum_runtime_gain": 0.05,
+        "max_query_regression_ratio": 0.25,
+        "query_regression_absolute_floor_ms": 2,
+        "selection": "Minimize median weighted round time plus incremental build cost / expected runs; retain original unless all guardrails pass"
+      },
+      "layouts": [
+        {
+          "id": "original",
+          "order_by": [],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            5286.401821987965,
+            5303.294910994737,
+            5132.984359996044,
+            5267.67972000016,
+            5216.775270993821,
+            5137.438555000699
+          ],
+          "median_weighted_ms": 5242.227495496991,
+          "min_weighted_ms": 5132.984359996044,
+          "max_weighted_ms": 5303.294910994737,
+          "runtime_improvement_percent": 0.0,
+          "incremental_build_seconds": 0,
+          "break_even_workload_runs": null,
+          "amortized_ms_per_workload": 5242.227495496991,
+          "database_bytes": 578564096,
+          "regressed_query_ids": [],
+          "eligible": true,
+          "rejection_reasons": []
+        },
+        {
+          "id": "candidate-01",
+          "order_by": [
+            "ss_sold_date_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            4872.3626089959,
+            4836.390797005151,
+            4319.42439400882,
+            4457.907218999026,
+            4764.868209014821,
+            4694.658330008679
+          ],
+          "median_weighted_ms": 4729.76326951175,
+          "min_weighted_ms": 4319.42439400882,
+          "max_weighted_ms": 4872.3626089959,
+          "runtime_improvement_percent": 9.775696045725624,
+          "incremental_build_seconds": 9.140440467996086,
+          "break_even_workload_runs": 18,
+          "amortized_ms_per_workload": 4821.167674191711,
+          "database_bytes": 843591680,
+          "regressed_query_ids": [
+            "90",
+            "93",
+            "94"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-02",
+          "order_by": [
+            "ss_store_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            4977.441167997313,
+            5305.610365005123,
+            4817.613821025589,
+            5205.437262000487,
+            4973.265828972217,
+            4866.655571964657
+          ],
+          "median_weighted_ms": 4975.353498484765,
+          "min_weighted_ms": 4817.613821025589,
+          "max_weighted_ms": 5305.610365005123,
+          "runtime_improvement_percent": 5.0908511170388415,
+          "incremental_build_seconds": 6.265921091999189,
+          "break_even_workload_runs": 24,
+          "amortized_ms_per_workload": 5038.012709404757,
+          "database_bytes": 834154496,
+          "regressed_query_ids": [
+            "12",
+            "25",
+            "45",
+            "90",
+            "93",
+            "94"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-03",
+          "order_by": [
+            "ss_item_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            5392.346419030218,
+            5049.453922987595,
+            4930.143291981949,
+            4973.632363027718,
+            4975.625987983221,
+            5179.862987002707
+          ],
+          "median_weighted_ms": 5012.539955485408,
+          "min_weighted_ms": 4930.143291981949,
+          "max_weighted_ms": 5392.346419030218,
+          "runtime_improvement_percent": 4.381487453737575,
+          "incremental_build_seconds": 0.03018176799378125,
+          "break_even_workload_runs": 1,
+          "amortized_ms_per_workload": 5012.841773165346,
+          "database_bytes": 866398208,
+          "regressed_query_ids": [
+            "11",
+            "90"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Workload improvement below minimum gain",
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-04",
+          "order_by": [
+            "ss_sold_date_sk",
+            "ss_item_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            4623.612912004319,
+            4654.5661719901545,
+            4440.812025004561,
+            4344.211643008748,
+            4572.451555002772,
+            4316.384730012942
+          ],
+          "median_weighted_ms": 4506.6317900036665,
+          "min_weighted_ms": 4316.384730012942,
+          "max_weighted_ms": 4654.5661719901545,
+          "runtime_improvement_percent": 14.032121004385868,
+          "incremental_build_seconds": 0,
+          "break_even_workload_runs": 0,
+          "amortized_ms_per_workload": 4506.6317900036665,
+          "database_bytes": 862990336,
+          "regressed_query_ids": [
+            "90",
+            "91"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Per-query regression guardrail exceeded"
+          ]
+        },
+        {
+          "id": "candidate-05",
+          "order_by": [
+            "ss_item_sk",
+            "ss_sold_date_sk"
+          ],
+          "valid_rounds": 6,
+          "round_weighted_ms": [
+            5132.047099988995,
+            5228.5205850312195,
+            5141.073801009043,
+            4968.227121051314,
+            5086.397824001324,
+            4788.903083015612
+          ],
+          "median_weighted_ms": 5109.222461995159,
+          "min_weighted_ms": 4788.903083015612,
+          "max_weighted_ms": 5228.5205850312195,
+          "runtime_improvement_percent": 2.5371854543909222,
+          "incremental_build_seconds": 0.23584564099655836,
+          "break_even_workload_runs": 2,
+          "amortized_ms_per_workload": 5111.580918405125,
+          "database_bytes": 865873920,
+          "regressed_query_ids": [
+            "8",
+            "11",
+            "12",
+            "90"
+          ],
+          "eligible": false,
+          "rejection_reasons": [
+            "Workload improvement below minimum gain",
+            "Per-query regression guardrail exceeded"
+          ]
+        }
+      ],
+      "query_comparison_csv": "results/summaries/advisor-comparison-sf2-20261125-queries.csv",
+      "query_comparison_sha256": "191baebf865ca48b6cf860813ccd0d36b1907a540137fa75dc77e8118037253f",
+      "environment": {
+        "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+        "logical_cpus": 16,
+        "memory_total": "32065880 kB",
+        "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39"
+      },
+      "limitations": [
+        "Warm-cache pilot, not statistical proof or official TPC-DS results",
+        "No transfer claim to other scales or held-out parameters",
+        "Target bag equality checked during build; result values are not compared and official answers remain unvalidated",
+        "Copied/rebuilt file sizes retain allocator history",
+        "Per-query medians and 5% gain floor do not establish statistical significance",
+        "Observed round ranges show timing variability; do not interpret a threshold as statistical proof"
+      ]
+    }
+  ],
+  "sf2_dataset": {
+    "requested_scale": 2,
+    "nonstandard_scale": true,
+    "database": {
+      "path": "/home/samir-m/projects/tpc-ds/results/raw/layout-pilot-sf2-20261125/databases/tpcds_sf2/tpcds_sf2_notuning_noconstraints.duckdb",
+      "bytes": 578564096,
+      "sha256": "2f290daf66105c4de459e3a84c8774b2230d234972fd137ac6b5b77e3e9207ce"
+    },
+    "table_rows": {
+      "call_center": 8,
+      "catalog_page": 11718,
+      "catalog_returns": 288491,
+      "catalog_sales": 2880058,
+      "customer": 144000,
+      "customer_address": 72000,
+      "customer_demographics": 1920800,
+      "date_dim": 73049,
+      "dbgen_version": 1,
+      "household_demographics": 7200,
+      "income_band": 20,
+      "inventory": 16966305,
+      "item": 26000,
+      "promotion": 322,
+      "reason": 75,
+      "ship_mode": 20,
+      "store": 22,
+      "store_returns": 575285,
+      "store_sales": 5760749,
+      "time_dim": 86400,
+      "warehouse": 5,
+      "web_page": 74,
+      "web_returns": 143629,
+      "web_sales": 1439247,
+      "web_site": 30
+    },
+    "total_rows": 30395508,
+    "limitations": [
+      "Exploratory SF2; upstream warns it is not a standard published TPC-DS scale",
+      "Counts independently read from database, not compared to an independent answer oracle"
+    ],
+    "counts_match_native_export": true,
+    "native_export": "results/raw/layout-pilot-sf2-20261125/results/tpcds_sf2_duckdb_sql_20261125_162106_cef068e0.json"
+  },
+  "integrity_audit": "All completed journals, SQL hashes, settings, database identities, source databases and archived experiment code verified",
+  "software_note": "Pilots use the archived code fingerprints. Final code additionally automates source snapshots and checks normalized database identity before every run; the equivalent integrity condition was audited for all pilot runs.",
+  "next_steps": [
+    "Confirm the fastest layout on held-out parameters and under quieter timing conditions before relaxing guardrails",
+    "Measure machine capacity and choose the final four course scales",
+    "Independent query-answer validation remains pending"
+  ],
+  "final_software_validation": {
+    "tests_passed": 46,
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "test_log": "results/raw/advisor-compare-sf1-20261125/tests-final-software.log",
+    "test_log_sha256": "a7e045ad967749f7ac9fa9ad6b7e83093742ca897298029fbd1916e8a88778e7",
+    "advisor_code_sha256": "98d9cde103c54b3e44efadca63294a50b98dba3bd1e112af5205a191bf4e3f5c",
+    "additional_guard_test": "An edit to a normalized measurement database between runs is rejected before the next execution"
+  }
+}

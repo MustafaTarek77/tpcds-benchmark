@@ -5,6 +5,9 @@ all 99 query IDs, expanding to 103 parts per pass. The recovery extension is
 implemented locally for review. Independent answer validation and multi-scale
 execution remain pending.
 
+The advisor's candidate-voting stage is implemented. Candidate construction,
+equivalence checks, measured layout selection and large-scale validation are pending.
+
 ## Boundaries
 
 - **Engine:** DuckDB and its official TPC-DS extension provide database execution
@@ -133,3 +136,74 @@ task completion from the complete attempt history. Structural eligibility is not
 proof of answer correctness or cache equivalence.
 
 See [runner commands and review artifacts](../scripts/README.md#recoverable-execution-layer).
+
+## Layout advisor candidate voting implementation
+
+```mermaid
+flowchart LR
+    F[Frozen SQL and verified manifest] --> A[Scope-aware SQL analysis]
+    D[Read-only database catalog] --> A
+    W[Query weights] --> V[Deduplicated strongest-signal votes]
+    A --> V
+    V --> C[Original plus bounded single-key and ordered-pair candidates]
+    A --> E[Per-query evidence and unresolved diagnostics]
+    C --> P[Isolated copy and one-table ordered rewrite]
+    P --> B[Catalog, row counts and exact target bag validation]
+    B --> N[Measurement copies: ANALYZE all tables]
+    N --> M[Rotated rounds: warmup and measured frozen workload]
+    M --> R[Regression and amortization gates: pilot recommendation]
+```
+
+`scripts/advisor/voting.py` resolves references against the physical schema and
+analyzes active SELECT scopes. It tracks alias instances, follows simple pass-through
+projections, and restricts filtered-join propagation to a single inner-join scope.
+Unsupported or ambiguous lineage does not become inferred filter evidence.
+
+The column score is the sum of each query part's weight times its strongest role:
+direct literal filter 4, filtered inner equijoin 3, plain equijoin 1, grouping/ordering
+0.5. Duplicate references and role overlap within one part do not multiply votes.
+Frequency is therefore the number/weight of distinct relevant workload parts, not
+the number of syntax occurrences or recorded attempts.
+
+The shortlist keeps the original and the top single keys. Ordered pairs require
+co-occurrence in a workload part and consider both prefix orders within a small
+budget. The votes are transparent proposal heuristics, not predictions of physical
+pruning, speedup or a globally optimal layout.
+
+`scripts/layout_advisor.py` reads the source manifest, verifies SQL/database hashes,
+loads catalog metadata read-only, and writes fresh JSON/CSV analysis artifacts.
+It uses pinned BenchBox's bundled SQLGlot fork and records its identity. It never
+changes the prepared run or benchmark database. This separation also leaves existing
+recovery-run code fingerprints unchanged.
+
+Existing BenchBox tuning profiles contain checked-in candidates and query counts.
+Our voting stage derives its evidence from the actual selected SQL and weights.
+BenchBox's parsing/generation and existing sorted-table DDL remain upstream features.
+
+`scripts/advisor/building.py` consumes a matching shortlist and detailed vote report.
+It checks the original frozen inputs again and copies the database into a fresh staged
+directory. A transactional ordered rewrite retains the target definition and dependent
+views. Read-only validation checks the logical catalog, counts for every table, and
+bidirectional `EXCEPT ALL` for the rewritten table. It publishes the completed database
+and provenance in `build.json` only after validation and a second source hash check.
+
+Rewrites initially support NOT NULL/CHECK targets without indexes/defaults, in databases
+without foreign keys. The original candidate is a byte-identical copied control.
+Build settings use one thread and insertion-order preservation; query experiment
+settings are recorded separately. Data equality, build time and observed file
+bytes are recorded before measurement.
+The copied allocator history makes file bytes an artifact size rather than a compact
+storage estimate. See [builder commands and limits](../scripts/README.md#layout-advisor-isolated-candidate-construction).
+
+`scripts/advisor/evaluation.py` builds every candidate and normalizes statistics on
+separate measurement copies. It reuses `recoverable.runner` for fresh uninterrupted
+performance runs, with one warmup and one measurement per layout per round. Rotating
+the layout order reduces systematic position bias. Frozen SQL, settings, attempt
+journals and code/database fingerprints remain attached to the results.
+
+The evaluator reports median weighted workload totals, per-query regressions and
+amortized preprocessing costs. Incomplete rounds or output-count mismatches prevent
+recommendations. Otherwise it selects a pilot winner subject to gain/regression/cost
+gates, with the original as a valid result. Recommendations belong in the new
+comparison artifact; the original voting report remains an unmeasured proposal.
+See [comparison protocol](methodology.md#layout-comparison-pilot-protocol).

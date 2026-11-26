@@ -9,19 +9,34 @@ and document a verifiable contribution over a pinned public implementation.
 The selected upstream baseline is BenchBox v0.5.1,
 pinned to commit `91d357a1a2e4a6f327e7f14717c98470e3aa2f79`; see
 [the candidate assessment](docs/baseline-assessment.md).
-An SF1 dataset has been generated and loaded with the baseline's bundled TPC-DS
-4.0.0 tools. Using DuckDB 2.0.0, all 99 query IDs passed one warmup and one measured
-pass. Four multipart IDs expand this to 103 parts per pass, or 206 executions total.
-All 25 database table counts match the saved upstream export: 19,557,376 rows and
-a 292.51 MiB database. Reference-answer checks were skipped for the stream-seeded
-parameters; independent correctness validation and the four-scale experiment remain
-outstanding. See [the 99-ID coverage table](results/summaries/coverage-sf1-20261124-templates.csv),
-[detailed coverage summary](results/summaries/coverage-sf1-20261124.json), and
-[baseline commands](baseline/README.md).
+The recoverable runner and workload-driven layout advisor are implemented. The
+final experiment at **SF2, SF4, SF10 and SF20** completed **6,592 successful query
+executions**, followed by evidence audits and **62 passing tests**.
+
+Date/item ordering of `store_sales` reduced median workload runtime by 11.0%, 16.1%,
+17.6% and 26.2%, respectively. The unchanged regression/cost rules recommend the
+sorted layout only at SF20; the original remains recommended at smaller factors.
+Query values passed directly for 411 of 412 scale/query-part comparisons; SF10 Q65 passed a distinct
+deterministic validation variant. Independent generated-data aggregates also match.
+
+Read the **[complete report-content draft](report/report-content.md)** and
+[audited final results](results/summaries/final-evaluation-20261126.json).
+PDF formatting and the final ZIP are deferred until the user's report template.
+
+SF20 is the largest completed tested reference; SF40 was cancelled to bound time,
+so no absolute hardware maximum is claimed. Some SF20 dimension/inventory counts
+are smaller than SF10: cross-scale interpretation must account for this observed
+nonstandard-scale behavior, detailed in the report. Same-engine value equivalence
+and independent input checks do not constitute official answer qualification.
+
+The earlier SF1 baseline covered all 99 template IDs (103 SQL parts) in warmup and
+measurement. Its [coverage table](results/summaries/coverage-sf1-20261124-templates.csv),
+[summary](results/summaries/coverage-sf1-20261124.json) and
+[baseline commands](baseline/README.md) remain historical evidence.
 
 This is an educational reproduction. It does not claim official TPC-DS compliance.
 
-## Recovery extension under review
+## Recoverable execution extension
 
 The local execution layer in [`scripts/run_benchmark.py`](scripts/run_benchmark.py)
 freezes BenchBox-generated SQL, enforces per-query deadlines, saves each attempt,
@@ -33,6 +48,24 @@ The first implementation targets Linux. Integration covered all 103 SF1 parts in
 warmup and measurement, plus a separate timeout/retry fixture. Recovery tests use
 real processes and deliberate interruptions. The original BenchBox coverage results
 above remain separate from these new-runner integration checks.
+
+## Layout advisor candidate voting
+
+[`scripts/layout_advisor.py`](scripts/layout_advisor.py) parses the selected frozen
+workload, ranks sort keys for one table, and proposes a bounded set of layouts.
+Each vote retains query-level evidence and diagnostics. The original layout always
+remains a candidate. The `build` command creates one isolated candidate and validates
+exact table equality and preserved schema. The `compare` command runs repeated,
+controlled workload comparisons and applies regression/build-cost guardrails before
+making a pilot recommendation for that scale.
+See [commands and scoring rules](scripts/README.md#layout-advisor-candidate-voting).
+
+The SF1/SF2 pilots compared six layouts over six rounds per scale, with all 14,832
+query executions successful. Date-plus-item sorting had the lowest median workload
+time (about 20%/14% faster respectively), but exceeded the per-query regression gate
+at both scales, so the conservative recommendation remains the original layout.
+Timing ranges show variability; these pilots do not establish statistical significance.
+See the [combined pilot summary](results/summaries/advisor-comparison-pilots-20261125.json).
 
 ## Setup
 
@@ -76,7 +109,7 @@ assignment's requirement to start from a selected GitHub implementation.
 ├── requirements-lock.txt       # Tested environment snapshot
 ├── docs/                       # Architecture, decisions, research, methodology
 ├── baseline/                   # Upstream provenance and checkout guidance
-├── scripts/                    # Future local orchestration and analysis
+├── scripts/                    # Runner, advisor, validation and orchestration
 ├── experiments/                # Versioned experiment configurations
 ├── data/                       # Local generated databases and scratch data
 ├── results/
@@ -92,6 +125,7 @@ will adapt to the selected upstream rather than duplicate its implementation.
 
 ## Next milestone
 
-Review the recovery extension, validate selected answers independently, and finalize
-the measurement protocol before choosing the four experiment scales. See
-[baseline setup](baseline/README.md) and [runner commands](scripts/README.md).
+Review the [Markdown report content](report/report-content.md), then apply the
+user-supplied PDF template and prepare the final ZIP. The experimental stage is
+complete. See [reproduction and inspection](docs/reproduction.md) and
+[runner/advisor commands](scripts/README.md).

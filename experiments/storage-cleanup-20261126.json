@@ -1,0 +1,52 @@
+{
+  "mode": "DELETE",
+  "approximate_gib": 40.81102029327303,
+  "directories": [
+    "/home/samir-m/projects/tpc-ds/data/capacity-20261126-sf40",
+    "/home/samir-m/projects/tpc-ds/data/layout-pilot-sf2",
+    "/home/samir-m/projects/tpc-ds/data/smoke-sf1",
+    "/home/samir-m/projects/tpc-ds/results/raw/four-scales-20261126/sf10/comparison-interrupted-20261126T101340738257Z/builds/.original.build-0biia2_k/spill"
+  ],
+  "database_files": [
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-date-20261125/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-date-20261125-validated/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-date-item-20261125/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-original-20261125/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/candidate-01/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/candidate-02/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/candidate-03/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/candidate-04/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/candidate-05/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/builds/original/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/candidate-01/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/candidate-02/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/candidate-03/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/candidate-04/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/candidate-05/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf1-20261125/measurement-databases/original/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/candidate-01/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/candidate-02/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/candidate-03/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/candidate-04/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/candidate-05/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/builds/original/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/candidate-01/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/candidate-02/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/candidate-03/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/candidate-04/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/candidate-05/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/advisor-compare-sf2-20261125/measurement-databases/original/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/coverage-sf1-20261124T102253Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/four-scales-20261126/sf10/comparison-interrupted-20261126T101340738257Z/builds/.original.build-0biia2_k/layout.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/layout-pilot-sf2-20261125/databases/tpcds_sf2/tpcds_sf2_notuning_noconstraints.duckdb",
+    "/home/samir-m/projects/tpc-ds/results/raw/smoke-sf1-20261124T100001Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb"
+  ],
+  "archived_incomplete": [
+    "/home/samir-m/projects/tpc-ds/results/raw/four-scales-20261126/sf10/comparison-interrupted-20261126T101340738257Z"
+  ],
+  "protected": [
+    "All completed final SF2/SF4 comparisons and evidence",
+    "SF10/SF20 capacity source databases and generated data",
+    "Final SF10/SF20 experiment inputs and completed runs"
+  ]
+}

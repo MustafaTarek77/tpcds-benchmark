@@ -1,0 +1,44 @@
+{
+  "status": "EXPERIMENTS_COMPLETE_CONTENT_DRAFTED",
+  "date": "2026-11-26",
+  "user_priority": "Finish today using a bounded scale search; provide step-by-step updates",
+  "completed": [
+    "Recoverable runner and dynamic advisor implemented",
+    "Final SF2/SF4/SF10/SF20 experiment completed: 6,592 successful executions",
+    "Query-value comparisons and independent input aggregates checked; SF10 Q65 deterministic variant distinguished",
+    "Evidence audit completed; 62 software tests passed",
+    "Report narrative/tables/references/caveats assembled in report/report-content.md"
+  ],
+  "active": "Report content drafted; PDF template and final packaging deferred at user request",
+  "experiment": "results/raw/four-scales-20261126/experiment.json",
+  "capacity": "results/raw/capacity-20261126/capacity.json",
+  "live_log": "/tmp/tpcds-four-scales-resumed.log",
+  "current_session": null,
+  "remaining": [
+    "Apply user-supplied PDF template and font/layout requirements",
+    "Review generated PDF and figures",
+    "Build and inspect final ZIP",
+    "Commit/push subsequent template-specific work when authorized"
+  ],
+  "report_builder": "scripts/build_report.py (written, not yet executed against final data)",
+  "report_output": "report/tpcds-report.pdf",
+  "package_builder": "scripts/package_submission.py",
+  "notes": [
+    "No changes to scripts/recoverable core; preserve existing runner fingerprints",
+    "Current kernel 7.0.0-44 versus historical pilots 7.0.0-43; do not pool their timings",
+    "Fixed final scales 2,4,10,20; four paired rounds; original versus date/item order; seed42; same original guardrails",
+    "Native generated files omit final pipe delimiter (-TERMINATE n). Independent parser fixed to accept both 23-field and terminated 24-field forms; SF2 passed afterward",
+    "Use final_experiments.py run --resume to preserve completed stage outputs only; never resume incomplete performance comparisons",
+    "Driver results/raw/submission-driver-20261126 stopped on parser-format error; the current resumed experiment JSON is authoritative",
+    "Git identity: MustafaTarek77; template-specific PDF/ZIP work remains deferred",
+    "SF10 comparison interrupted during original-layout construction; manage_storage --prepare archives it and restarts that comparison fresh. SF2/SF4 completed results are retained.",
+    "Final non-monotonic SF20 dimension/inventory counts are explicitly documented in report content and README; cause is not established."
+  ],
+  "commands": [
+    ".venv/bin/python scripts/manage_storage.py --clean",
+    "nohup bash scripts/finish_submission.sh > /tmp/tpcds-finish.log 2>&1 &",
+    "tail -f /tmp/tpcds-finish.log"
+  ],
+  "report_status": "Markdown content ready; no PDF generated; await supplied template",
+  "report_content": "report/report-content.md"
+}

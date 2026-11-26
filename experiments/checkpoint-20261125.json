@@ -1,0 +1,29 @@
+{
+  "status": "Historical pause checkpoint; resumed on 2026-11-26",
+  "superseded_by": "experiments/current-progress.json",
+  "driver_status": "STOPPED_AFTER_ERROR",
+  "completed": [
+    "SF1 targeted checks: Q37 slowdown not reproduced; Q19 faster",
+    "SF2 targeted checks: Q37/Q90/Q91 slowdowns not reproduced; Q19 faster",
+    "SF1 seed-123 full-workload validation: 7.38% faster overall, but Q25/Q62/Q99 regressions retain original recommendation"
+  ],
+  "software": "53 tests passed; new scripts/advisor/followup.py and CLI followup mode; all advisor work uncommitted/unpushed",
+  "raw_driver_directory": "results/raw/advisor-followup-driver-20261125-validated",
+  "interrupted_experiment": "results/raw/advisor-holdout-sf2-seed123-20261125",
+  "interrupted_plan_status": "INTERRUPTED_OR_ERROR",
+  "next_steps": [
+    "Inspect completed targeted diagnostics and SF1 holdout reports",
+    "Rerun SF2 holdout as a fresh full comparison directory; do not resume it as an uninterrupted performance experiment",
+    "Audit journals, frozen SQL, code and database hashes for completed follow-ups",
+    "Write combined small follow-up JSON/CSV summaries and update project status/docs"
+  ],
+  "resume_command": ".venv/bin/python scripts/layout_advisor.py followup --pilot-dir results/raw/advisor-compare-sf2-20261125 --output-dir results/raw/advisor-holdout-sf2-seed123-20261125-recheck --mode holdout --workload-seed 123 --rounds 8",
+  "notes": [
+    "Keep original recommendation rules unchanged",
+    "Do not claim isolated non-reproduction proves noise; full-workload cache interactions remain possible",
+    "Targeted diagnostics are not workload recommendations",
+    "Parent pilot reports/databases remain immutable",
+    "EXPLAIN evidence: results/raw/advisor-followup-plans-20261125.json",
+    "Initial launcher used system Python and failed before any query; corrected driver preserves venv interpreter path without resolving its symlink"
+  ]
+}

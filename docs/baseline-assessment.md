@@ -121,3 +121,27 @@ continuation/retry. No SQL-speed improvement is claimed. BenchBox remains credit
 for query/data generation and the original workload. See [the implementation and
 review guide](../scripts/README.md#recoverable-execution-layer) and
 [verification summary](../results/summaries/runner-review-20261124.json).
+
+### Advisor candidate-voting delta
+
+BenchBox also supplies static
+[`workload_profiles.py`](https://github.com/BenchBox-dev/benchbox/blob/91d357a1a2e4a6f327e7f14717c98470e3aa2f79/benchbox/core/tuning/workload_profiles.py)
+models and a checked-in `profiles/tpc.yaml` containing candidate columns, roles and
+query counts. Its DuckDB DDL generator already turns configured sort keys into SQL.
+Neither parsing infrastructure nor sorted-table construction is claimed as our invention.
+
+Our candidate-voting stage derives per-query evidence from the actual frozen SQL,
+resolves supported alias/projection scopes against the database catalog, applies
+explicit query weights, and creates a bounded original/single/composite shortlist
+with diagnostics and fingerprints. It does not read the checked-in profile as its
+voting evidence. The first integration qualified 103 parts and found target signals
+in 67 parts; 95 parts had recorded analysis limits. Votes are not a measured
+recommendation. Candidate construction and equivalence checks are now implemented
+as a separate stage: verified database copy, schema-preserving ordered rewrite and
+exact bidirectional EXCEPT ALL on the target. The comparison stage now normalizes
+statistics on separate copies and reuses the durable runner for repeated frozen-SQL
+trials, applying workload-gain, regression and amortization gates. SF1/SF2 pilots
+completed 14,832 successful query executions. Date/item sorting had the lowest
+median totals but exceeded the regression gate, retaining the original recommendation.
+This is a measured pilot with observed variability, not proof of significance or
+transfer to the final scales. See [the advisor guide](../scripts/README.md#layout-advisor-measured-comparison).

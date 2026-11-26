@@ -1,0 +1,356 @@
+{
+  "purpose": "SF1 candidate-construction verification; no benchmark query timing comparison",
+  "tests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "passed": 36,
+    "log_sha256": "2a659f89392e489ae155790434c63267da780e4f520177713c3f3a90087e4c38"
+  },
+  "builds": [
+    {
+      "raw_directory": "results/raw/advisor-build-sf1-original-20261125",
+      "build_report_sha256": "f3116dcc657bfb384fba30296c3d7499528b2855afa6f64dd1e65b61b104d22d",
+      "candidate": {
+        "kind": "original",
+        "order_by": [],
+        "vote_score": 0.0,
+        "reason": "Unchanged layout is always retained as the control",
+        "id": "original",
+        "table": "store_sales",
+        "direction": "ASC",
+        "nulls": "LAST"
+      },
+      "source_manifest_sha256": "dacf633accc5e9a9fc81173970a3bde3700a6aaa43db6200c7b7c4268b3dc217",
+      "source_database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/smoke-sf1-20261124T100001Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb",
+        "bytes": 306720768,
+        "sha256": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc"
+      },
+      "database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-original-20261125/layout.duckdb",
+        "bytes": 306720768,
+        "sha256": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc"
+      },
+      "builder_code_sha256": "c6a5cb2b2f67669849e9adc4b037ab690065a6a6b6bd28f96ad05c9b8a9a7861",
+      "duckdb_version": "2.0.0",
+      "settings": {
+        "threads": 1,
+        "memory_limit": "4GB",
+        "preserve_insertion_order": true
+      },
+      "timings_seconds": {
+        "copy": 0.31333597600314533,
+        "rewrite_analyze_checkpoint": 0.0,
+        "validation": 7.254438372001459,
+        "total": 8.269427453997196
+      },
+      "validation": {
+        "catalog_equal": true,
+        "table_row_counts": {
+          "main.call_center": 6,
+          "main.catalog_page": 11718,
+          "main.catalog_returns": 144067,
+          "main.catalog_sales": 1441548,
+          "main.customer": 100000,
+          "main.customer_address": 50000,
+          "main.customer_demographics": 1920800,
+          "main.date_dim": 73049,
+          "main.dbgen_version": 1,
+          "main.household_demographics": 7200,
+          "main.income_band": 20,
+          "main.inventory": 11745000,
+          "main.item": 18000,
+          "main.promotion": 300,
+          "main.reason": 75,
+          "main.ship_mode": 20,
+          "main.store": 12,
+          "main.store_returns": 287514,
+          "main.store_sales": 2880404,
+          "main.time_dim": 86400,
+          "main.warehouse": 5,
+          "main.web_page": 60,
+          "main.web_returns": 71763,
+          "main.web_sales": 719384,
+          "main.web_site": 30
+        },
+        "target_bag": {
+          "source_rows": 2880404,
+          "candidate_rows": 2880404,
+          "method": "bidirectional EXCEPT ALL",
+          "equal": true
+        },
+        "other_tables": "Untouched in a SHA256-verified whole-database copy; row counts checked"
+      },
+      "measured": false,
+      "recommended_layout": null,
+      "limitations": [
+        "Ordered insertion requested; pruning and speedup require measurement",
+        "File copy and delete/insert retain allocator history; file bytes are not a compact-layout storage estimate",
+        "Exact table equality is not independent validation of benchmark query answers"
+      ]
+    },
+    {
+      "raw_directory": "results/raw/advisor-build-sf1-date-20261125-validated",
+      "build_report_sha256": "7b816a454f2c74e376675954826d07bb8e03816fa6af2738907a2cdcb96973a5",
+      "candidate": {
+        "kind": "single",
+        "order_by": [
+          "ss_sold_date_sk"
+        ],
+        "vote_score": 146.0,
+        "query_ids": [
+          "3",
+          "4",
+          "6",
+          "7",
+          "8",
+          "10",
+          "11",
+          "13",
+          "14a",
+          "14b",
+          "17",
+          "19",
+          "23a",
+          "23b",
+          "25",
+          "27",
+          "29",
+          "31",
+          "33",
+          "34",
+          "35",
+          "36",
+          "38",
+          "42",
+          "43",
+          "46",
+          "47",
+          "48",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "58",
+          "59",
+          "60",
+          "61",
+          "63",
+          "64",
+          "65",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "73",
+          "74",
+          "76",
+          "77",
+          "79",
+          "87",
+          "89",
+          "97",
+          "98"
+        ],
+        "reason": "Ranked by strongest signal per query part; not a measured improvement",
+        "id": "candidate-01",
+        "table": "store_sales",
+        "direction": "ASC",
+        "nulls": "LAST"
+      },
+      "source_manifest_sha256": "dacf633accc5e9a9fc81173970a3bde3700a6aaa43db6200c7b7c4268b3dc217",
+      "source_database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/smoke-sf1-20261124T100001Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb",
+        "bytes": 306720768,
+        "sha256": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc"
+      },
+      "database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-date-20261125-validated/layout.duckdb",
+        "bytes": 439365632,
+        "sha256": "570c8aca80c62d4a966af300ece3627c01462a30421dd1dd3343801c0891f19e"
+      },
+      "builder_code_sha256": "c6a5cb2b2f67669849e9adc4b037ab690065a6a6b6bd28f96ad05c9b8a9a7861",
+      "duckdb_version": "2.0.0",
+      "settings": {
+        "threads": 1,
+        "memory_limit": "4GB",
+        "preserve_insertion_order": true
+      },
+      "timings_seconds": {
+        "copy": 0.27222229999824776,
+        "rewrite_analyze_checkpoint": 3.4743001739989268,
+        "validation": 7.156042006998177,
+        "total": 11.770241313999577
+      },
+      "validation": {
+        "catalog_equal": true,
+        "table_row_counts": {
+          "main.call_center": 6,
+          "main.catalog_page": 11718,
+          "main.catalog_returns": 144067,
+          "main.catalog_sales": 1441548,
+          "main.customer": 100000,
+          "main.customer_address": 50000,
+          "main.customer_demographics": 1920800,
+          "main.date_dim": 73049,
+          "main.dbgen_version": 1,
+          "main.household_demographics": 7200,
+          "main.income_band": 20,
+          "main.inventory": 11745000,
+          "main.item": 18000,
+          "main.promotion": 300,
+          "main.reason": 75,
+          "main.ship_mode": 20,
+          "main.store": 12,
+          "main.store_returns": 287514,
+          "main.store_sales": 2880404,
+          "main.time_dim": 86400,
+          "main.warehouse": 5,
+          "main.web_page": 60,
+          "main.web_returns": 71763,
+          "main.web_sales": 719384,
+          "main.web_site": 30
+        },
+        "target_bag": {
+          "source_rows": 2880404,
+          "candidate_rows": 2880404,
+          "method": "bidirectional EXCEPT ALL",
+          "equal": true
+        },
+        "other_tables": "Untouched in a SHA256-verified whole-database copy; row counts checked"
+      },
+      "measured": false,
+      "recommended_layout": null,
+      "limitations": [
+        "Ordered insertion requested; pruning and speedup require measurement",
+        "File copy and delete/insert retain allocator history; file bytes are not a compact-layout storage estimate",
+        "Exact table equality is not independent validation of benchmark query answers"
+      ]
+    },
+    {
+      "raw_directory": "results/raw/advisor-build-sf1-date-item-20261125",
+      "build_report_sha256": "a1152247660b4ee04afb7ecd43271a21509b02a6c59bd57ef39ebf7fbbd4f69c",
+      "candidate": {
+        "kind": "ordered_pair",
+        "order_by": [
+          "ss_sold_date_sk",
+          "ss_item_sk"
+        ],
+        "vote_score": 159.75,
+        "cooccurrence_weight": 33.0,
+        "query_ids": [
+          "14a",
+          "14b",
+          "17",
+          "19",
+          "23a",
+          "23b",
+          "25",
+          "27",
+          "29",
+          "3",
+          "33",
+          "36",
+          "42",
+          "47",
+          "50",
+          "51",
+          "52",
+          "53",
+          "55",
+          "56",
+          "58",
+          "6",
+          "60",
+          "61",
+          "63",
+          "64",
+          "65",
+          "67",
+          "7",
+          "76",
+          "89",
+          "97",
+          "98"
+        ],
+        "reason": "Co-occurring keys; both prefix orders considered subject to pair budget",
+        "id": "candidate-04",
+        "table": "store_sales",
+        "direction": "ASC",
+        "nulls": "LAST"
+      },
+      "source_manifest_sha256": "dacf633accc5e9a9fc81173970a3bde3700a6aaa43db6200c7b7c4268b3dc217",
+      "source_database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/smoke-sf1-20261124T100001Z/databases/tpcds_sf1/tpcds_sf1_notuning_noconstraints.duckdb",
+        "bytes": 306720768,
+        "sha256": "2a499cd2c93151a09efe05e38b726e342e37f3f49cc064db9f129d53df72edbc"
+      },
+      "database": {
+        "path": "/home/samir-m/projects/tpc-ds/results/raw/advisor-build-sf1-date-item-20261125/layout.duckdb",
+        "bytes": 449064960,
+        "sha256": "8c7b5368dac894c4c4a1a07e7280f2a33b64b88a3edb3354401e200e089f7f9d"
+      },
+      "builder_code_sha256": "c6a5cb2b2f67669849e9adc4b037ab690065a6a6b6bd28f96ad05c9b8a9a7861",
+      "duckdb_version": "2.0.0",
+      "settings": {
+        "threads": 1,
+        "memory_limit": "4GB",
+        "preserve_insertion_order": true
+      },
+      "timings_seconds": {
+        "copy": 0.3034641609992832,
+        "rewrite_analyze_checkpoint": 3.7451810919992568,
+        "validation": 7.367470196000795,
+        "total": 12.249580187999527
+      },
+      "validation": {
+        "catalog_equal": true,
+        "table_row_counts": {
+          "main.call_center": 6,
+          "main.catalog_page": 11718,
+          "main.catalog_returns": 144067,
+          "main.catalog_sales": 1441548,
+          "main.customer": 100000,
+          "main.customer_address": 50000,
+          "main.customer_demographics": 1920800,
+          "main.date_dim": 73049,
+          "main.dbgen_version": 1,
+          "main.household_demographics": 7200,
+          "main.income_band": 20,
+          "main.inventory": 11745000,
+          "main.item": 18000,
+          "main.promotion": 300,
+          "main.reason": 75,
+          "main.ship_mode": 20,
+          "main.store": 12,
+          "main.store_returns": 287514,
+          "main.store_sales": 2880404,
+          "main.time_dim": 86400,
+          "main.warehouse": 5,
+          "main.web_page": 60,
+          "main.web_returns": 71763,
+          "main.web_sales": 719384,
+          "main.web_site": 30
+        },
+        "target_bag": {
+          "source_rows": 2880404,
+          "candidate_rows": 2880404,
+          "method": "bidirectional EXCEPT ALL",
+          "equal": true
+        },
+        "other_tables": "Untouched in a SHA256-verified whole-database copy; row counts checked"
+      },
+      "measured": false,
+      "recommended_layout": null,
+      "limitations": [
+        "Ordered insertion requested; pruning and speedup require measurement",
+        "File copy and delete/insert retain allocator history; file bytes are not a compact-layout storage estimate",
+        "Exact table equality is not independent validation of benchmark query answers"
+      ]
+    }
+  ],
+  "next_stage": "Normalize statistics policy and measure the same frozen workload on copied control and candidates; no winner chosen"
+}

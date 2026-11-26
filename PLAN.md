@@ -2,7 +2,7 @@
 
 **Project:** INFO-H419 Data Warehouses — Part I (TPC-DS only)  
 **Author:** Mohamed Samir  
-**Status:** All 99 query IDs executed at SF1; fault-tolerant runner implemented locally with recovery tests and SF1 integration evidence, ready for review; independent answer validation and multi-scale experiments pending
+**Status:** Experimental stage complete: recoverable runner and advisor, bounded capacity investigation, final SF2/SF4/SF10/SF20 comparisons (6,592 successful executions), value/input validation and 62 passing tests. Full report content drafted in `report/report-content.md`; PDF template and final ZIP pending. Official answer qualification is not claimed; observed non-monotonic SF20 table cardinalities are documented.
 
 **Preferred database:** DuckDB (selected for initial implementation; revisit only if the baseline audit exposes a blocker)
 
