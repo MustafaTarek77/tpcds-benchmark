@@ -163,7 +163,7 @@ def build(summary_path, output_dir, content_path=None):
     story.extend([Paragraph(inline(title_text),title),
                   Paragraph('Technical Report — INFO-H419, Data Warehouses, Part I',subtitle),
                   Paragraph('<b>Author:</b> Mustafa Tarek',center),
-                  Paragraph('<b>Repository:</b> <link href="https://github.com/MustafaTarek77/tpcds-benchmark" color="#0645ad">MustafaTarek77/tpcds-benchmark</link>',center),
+                  Paragraph('<b>Repository:</b> <link href="https://github.com/MustafaTarek77/tpcds-benchmark" color="#0645ad">https://github.com/MustafaTarek77/tpcds-benchmark</link>',center),
                   HRFlowable(width=WIDTH,thickness=.8,spaceBefore=3,spaceAfter=8)])
     references=[]
     supporting=[]

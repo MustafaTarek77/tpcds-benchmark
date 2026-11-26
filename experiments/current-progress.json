@@ -10,7 +10,8 @@
     "Report narrative/tables/references/caveats assembled in report/report-content.md",
     "Three-page PDF visually inspected; author, metrics and absence of commit hashes verified",
     "Submission ZIP checked; 62 tests pass from extracted source; archived evidence can be inspected without warehouse DBs",
-    "PDF text reproduced exactly from packaged source and versioned summaries"
+    "PDF text reproduced exactly from packaged source and versioned summaries",
+    "Full GitHub repository URL is visible and clickable on the PDF first page; document still contains no commit hashes"
   ],
   "active": "Solo report and reproducible source ZIP finalized",
   "experiment": "results/raw/four-scales-20261126/experiment.json",
@@ -28,7 +29,7 @@
     "Native generated files omit final pipe delimiter (-TERMINATE n). Independent parser fixed to accept both 23-field and terminated 24-field forms; SF2 passed afterward",
     "Use final_experiments.py run --resume to preserve completed stage outputs only; never resume incomplete performance comparisons",
     "Driver results/raw/submission-driver-20261126 stopped on parser-format error; the current resumed experiment JSON is authoritative",
-    "Git identity: MustafaTarek77; template-specific PDF/ZIP work remains deferred",
+    "Git identity: MustafaTarek77; final solo PDF and ZIP completed",
     "SF10 comparison interrupted during original-layout construction; manage_storage --prepare archives it and restarts that comparison fresh. SF2/SF4 completed results are retained.",
     "Final non-monotonic SF20 dimension/inventory counts are explicitly documented in report content and README; cause is not established."
   ],

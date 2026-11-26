@@ -4,7 +4,7 @@
 
 **Author:** Mustafa Tarek
 
-**Repository:** [MustafaTarek77/tpcds-benchmark](https://github.com/MustafaTarek77/tpcds-benchmark)
+**Repository:** [https://github.com/MustafaTarek77/tpcds-benchmark](https://github.com/MustafaTarek77/tpcds-benchmark)
 
 A local Python workflow evaluates whether ordering a TPC-DS fact table improves DuckDB query performance. BenchBox generates data and SQL; the project adds recoverable execution and an advisor that constructs equivalent layouts and compares their costs.
 
