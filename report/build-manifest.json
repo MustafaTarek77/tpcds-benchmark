@@ -1,0 +1,26 @@
+{
+  "content": "report/report-content.md",
+  "content_sha256": "3cac0981736209ec270f9fc552ceb88f21aa6c09482b8a3ecc4248a879880900",
+  "summary": "results/summaries/final-evaluation-20261126.json",
+  "summary_sha256": "51bb7676570ab489429e37bf627b16a6ac01e670a80a07f8dfa44b92b2687820",
+  "builder_sha256": "ad09ad3b5d3cb6ac563edfb858b652fd96784ab1a0d6b5ea8f5523cc4e31f3c4",
+  "author": "Mustafa Tarek",
+  "page_size": "US Letter",
+  "font_family": "Liberation Serif",
+  "font_substitution": true,
+  "font_files": {
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf": "9e66c25e20868756bf12eb24a520a4552727c9cd108f577f7ae33e3c0110e39c",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf": "eaeaf7f2b12544ecde64290c1fa7ec403ff70fd58b313637b265400b20249242",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf": "379010e87421a883f7bbfa7936d23dfe0257a54ce850819b74556e9f2c615a8a"
+  },
+  "body_points": 10.45,
+  "effective_side_margin_points": 64.5,
+  "pdf_sha256": "ad5fbd789cd11f982be513057f4a4b1c20c0a4f258fb2aa4b094cf918f6089c7",
+  "figures": {
+    "workload-runtime.png": "3b8d4048f5153012184b48608925565d3f9298bfbfd362c7f1723e4ab3f2c72c",
+    "workload-runtime.svg": "02912619b30ca06803c6fcf8e4323789e87cf60d019fbb558c25d1e7ccc7fdbb",
+    "preparation-cost.png": "796b72d330b851e64c5c15ad1b6a058d7a606f5ed4a342a4311785bf121b9936",
+    "preparation-cost.svg": "af4fc42696a706db2fa7b9592175a94cb3eab8a0322a4f55b7c3c895014f2786"
+  }
+}

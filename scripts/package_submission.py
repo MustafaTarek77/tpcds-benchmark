@@ -15,6 +15,7 @@ def package(output, experiment_dir):
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     git_commit = None
+    git_worktree_dirty = None
     try:
         top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
         if Path(top).resolve() != ROOT:
@@ -22,6 +23,7 @@ def package(output, experiment_dir):
         listed = subprocess.check_output(["git", "ls-files", "-c", "-o", "--exclude-standard", "-z"], cwd=ROOT).decode().split("\0")
         sources = sorted({ROOT / item for item in listed if item and (ROOT / item).is_file()})
         git_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        git_worktree_dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
     except (subprocess.CalledProcessError, ValueError):
         sources = []
         for name in ("baseline", "docs", "scripts", "tests", "experiments", "report", "results/summaries"):
@@ -33,6 +35,12 @@ def package(output, experiment_dir):
         relative = path.relative_to(ROOT)
         if any(part in {".git", ".venv", "__pycache__", "deliverables", "build", "upstream"} for part in relative.parts):
             continue
+        if relative.name.startswith('.env') and relative.name != '.env.example':
+            continue
+        if relative.parts[0] == 'data' and relative != Path('data/README.md'):
+            continue
+        if relative.is_relative_to('results/raw') and relative != Path('results/raw/README.md'):
+            continue
         if relative.suffix in {".duckdb", ".zst", ".dat", ".wal"}:
             raise ValueError(f"Unexpected generated warehouse file in source listing: {relative}")
         members["tpcds-benchmark/" + str(relative)] = path
@@ -43,14 +51,14 @@ def package(output, experiment_dir):
         if not path.is_file() or path.suffix not in {".json", ".jsonl", ".csv", ".sql", ".log", ".py"}:
             continue
         relative = path.relative_to(experiment_dir)
-        if "values" in relative.parts or "spill" in relative.parts or "generation" in relative.parts:
+        if any(part in {"values", "spill", "generation"} or part.startswith('comparison-interrupted-') for part in relative.parts):
             continue
         if path.stat().st_size > 5 * 1024**2:
             continue
         name = "tpcds-benchmark/evidence/four-scales/" + str(relative)
         members[name] = path
         evidence[name] = file_hash(path)
-    manifest = {"git_commit": git_commit,
+    manifest = {"git_commit": git_commit, "git_worktree_dirty": git_worktree_dirty,
                 "scope": "Source, report and compact final-run evidence; warehouse data/databases/environments excluded",
                 "files": {name: {"sha256": file_hash(path), "bytes": path.stat().st_size} for name, path in members.items()}}
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

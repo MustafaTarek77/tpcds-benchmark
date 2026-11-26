@@ -1,5 +1,5 @@
 {
-  "status": "EXPERIMENTS_COMPLETE_CONTENT_DRAFTED",
+  "status": "PART_I_DELIVERY_READY",
   "date": "2026-11-26",
   "user_priority": "Finish today using a bounded scale search; provide step-by-step updates",
   "completed": [
@@ -7,19 +7,17 @@
     "Final SF2/SF4/SF10/SF20 experiment completed: 6,592 successful executions",
     "Query-value comparisons and independent input aggregates checked; SF10 Q65 deterministic variant distinguished",
     "Evidence audit completed; 62 software tests passed",
-    "Report narrative/tables/references/caveats assembled in report/report-content.md"
+    "Report narrative/tables/references/caveats assembled in report/report-content.md",
+    "Three-page PDF visually inspected; author, metrics and absence of commit hashes verified",
+    "Submission ZIP checked; 62 tests pass from extracted source; archived evidence can be inspected without warehouse DBs",
+    "PDF text reproduced exactly from packaged source and versioned summaries"
   ],
-  "active": "Report content drafted; PDF template and final packaging deferred at user request",
+  "active": "Solo report and reproducible source ZIP finalized",
   "experiment": "results/raw/four-scales-20261126/experiment.json",
   "capacity": "results/raw/capacity-20261126/capacity.json",
   "live_log": "/tmp/tpcds-four-scales-resumed.log",
   "current_session": null,
-  "remaining": [
-    "Apply user-supplied PDF template and font/layout requirements",
-    "Review generated PDF and figures",
-    "Build and inspect final ZIP",
-    "Commit/push subsequent template-specific work when authorized"
-  ],
+  "remaining": [],
   "report_builder": "scripts/build_report.py (written, not yet executed against final data)",
   "report_output": "report/tpcds-report.pdf",
   "package_builder": "scripts/package_submission.py",
@@ -39,6 +37,13 @@
     "nohup bash scripts/finish_submission.sh > /tmp/tpcds-finish.log 2>&1 &",
     "tail -f /tmp/tpcds-finish.log"
   ],
-  "report_status": "Markdown content ready; no PDF generated; await supplied template",
-  "report_content": "report/report-content.md"
+  "report_status": "Three-page PDF generated from compact Markdown; Liberation Serif fallback explicitly recorded",
+  "report_content": "report/report-content.md",
+  "report_author": "Mustafa Tarek",
+  "artifacts": {
+    "pdf": "report/tpcds-report.pdf",
+    "content": "report/report-content.md",
+    "zip": "deliverables/tpcds-submission.zip",
+    "checksums": "deliverables/tpcds-submission.manifest.json"
+  }
 }

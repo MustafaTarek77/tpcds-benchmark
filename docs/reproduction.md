@@ -27,9 +27,11 @@ of the runner's process-isolation design.
 ## Read or rebuild the report without warehouse data
 
 The committed summary JSONs are sufficient to redraw figures and rebuild the PDF:
-The following renderer is an optional prototype. The user has deferred final PDF
-generation until a template is supplied; [the report-content draft](../report/report-content.md)
-is the content source for that template adaptation.
+The renderer reads [the reviewed Markdown](../report/report-content.md) and follows
+the supplied technical-report reference. Install `fonts-liberation` through your
+Linux distribution if its four Liberation Serif styles are unavailable. Full Times
+New Roman files at `/mnt/c/Windows/Fonts` are used when available; otherwise the
+Liberation Serif substitution is explicitly recorded in the build manifest.
 
 ```bash
 .venv/bin/python scripts/build_report.py \

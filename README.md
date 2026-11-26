@@ -21,7 +21,11 @@ deterministic validation variant. Independent generated-data aggregates also mat
 
 Read the **[complete report-content draft](report/report-content.md)** and
 [audited final results](results/summaries/final-evaluation-20261126.json).
-PDF formatting and the final ZIP are deferred until the user's report template.
+The **[final PDF](report/tpcds-report.pdf)** follows the supplied technical-report
+style, with two technical pages and one evidence appendix, authored by Mustafa Tarek.
+It uses Liberation Serif as the recorded fallback for unavailable Times New Roman.
+The clean submission ZIP is built under `deliverables/`; see
+[the delivery/reproduction guide](docs/reproduction.md).
 
 SF20 is the largest completed tested reference; SF40 was cancelled to bound time,
 so no absolute hardware maximum is claimed. Some SF20 dimension/inventory counts
@@ -125,7 +129,7 @@ will adapt to the selected upstream rather than duplicate its implementation.
 
 ## Next milestone
 
-Review the [Markdown report content](report/report-content.md), then apply the
-user-supplied PDF template and prepare the final ZIP. The experimental stage is
-complete. See [reproduction and inspection](docs/reproduction.md) and
-[runner/advisor commands](scripts/README.md).
+Part I implementation, experiments and report are complete. The
+[Markdown content](report/report-content.md), [final PDF](report/tpcds-report.pdf)
+and [reproduction guide](docs/reproduction.md) are the submission entry points.
+The work is a solo submission; the report author is Mustafa Tarek.

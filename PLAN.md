@@ -1,8 +1,8 @@
 # TPC-DS Benchmark Reproduction — Implementation Plan
 
 **Project:** INFO-H419 Data Warehouses — Part I (TPC-DS only)  
-**Author:** Mohamed Samir  
-**Status:** Experimental stage complete: recoverable runner and advisor, bounded capacity investigation, final SF2/SF4/SF10/SF20 comparisons (6,592 successful executions), value/input validation and 62 passing tests. Full report content drafted in `report/report-content.md`; PDF template and final ZIP pending. Official answer qualification is not claimed; observed non-monotonic SF20 table cardinalities are documented.
+**Author:** Mustafa Tarek
+**Status:** Part I implementation, experiments and report complete: recoverable runner/advisor, final SF2/SF4/SF10/SF20 comparisons (6,592 successful executions), value/input validation and 62 passing tests. Compact content and a three-page PDF are in `report/`, authored by Mustafa Tarek as a solo submission. Submission ZIP excludes generated warehouses. Official qualification is not claimed; the budgeted capacity estimate and non-monotonic SF20 populations are documented.
 
 **Preferred database:** DuckDB (selected for initial implementation; revisit only if the baseline audit exposes a blocker)
 

@@ -1,0 +1,24 @@
+{
+  "tests_passed": 62,
+  "test_command": ".venv/bin/python -m unittest discover -s tests -v",
+  "test_context": "Freshly extracted submission source using the pinned installed environment",
+  "test_log_sha256": "201b4b397773f31f4b2ec8eee7c50f7745492eed8b40589cc95e0d7b0745634d",
+  "source_sha256": "e24a9b10eb605356eeb90accff82de6d1c7ebfff36798445800d874bbb2ba101",
+  "pdf": {
+    "path": "report/tpcds-report.pdf",
+    "sha256": "ad5fbd789cd11f982be513057f4a4b1c20c0a4f258fb2aa4b094cf918f6089c7",
+    "pages": 3,
+    "page_size": "US Letter",
+    "author": "Mustafa Tarek",
+    "font": "Liberation Serif (explicit Times New Roman fallback)",
+    "visual_review": "All three pages reviewed; tables/diagram aligned; no clipping observed",
+    "commit_hashes_in_text": false,
+    "text_rebuilt_from_extracted_source": true
+  },
+  "archive_checks": [
+    "All member hashes and CRCs verified",
+    "Warehouse databases/data and virtual environments excluded",
+    "Archived status inspection works without warehouse DBs"
+  ],
+  "scope": "Software/report/package verification, not official TPC qualification or a fresh dependency installation test"
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experiments and tests only. Report/ZIP wait for the user's template.
+# Experiments and tests only. Render/package separately; no model/API calls.
 set -euo pipefail
 PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
@@ -19,4 +19,4 @@ echo '[4/4] Running the complete software test suite'
 "$TASK_PYTHON" -m pip check
 echo 'DONE: experiments, audited results and tests.'
 echo 'Results: results/summaries/final-evaluation-20261126.json'
-echo 'Report and ZIP deferred until the user supplies the report template.'
+echo 'Render/package separately with scripts/build_report.py and scripts/package_submission.py.'

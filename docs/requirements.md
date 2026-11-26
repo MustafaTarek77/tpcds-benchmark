@@ -21,3 +21,8 @@ The original materials have not been independently checked in this repository.
 - Describe the result as an educational reproduction unless compliance is demonstrated.
 
 These choices support the assignment; they are not additional course requirements.
+
+## Submission scope confirmed by the user
+
+This delivery is prepared as solo work, authored by **Mustafa Tarek**, as explicitly
+requested. Group administration is outside this implementation/delivery workflow.
