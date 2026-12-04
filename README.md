@@ -126,10 +126,3 @@ Start with [the architecture and flow](docs/architecture.md), then consult
 [the implementation plan](PLAN.md) and [the decision log](docs/decisions.md).
 Directory README files define what belongs in each location. The structure
 will adapt to the selected upstream rather than duplicate its implementation.
-
-## Next milestone
-
-Part I implementation, experiments and report are complete. The
-[Markdown content](report/report-content.md), [final PDF](report/tpcds-report.pdf)
-and [reproduction guide](docs/reproduction.md) are the submission entry points.
-The work is a solo submission; the report author is Mustafa Tarek.
